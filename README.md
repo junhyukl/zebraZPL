@@ -48,3 +48,75 @@ Popup footer **Settings**, or extension details → Extension options.
 ## Support
 
 If this extension saves you time, you can support ongoing development on [Ko-fi](https://ko-fi.com/junhyuklee). Contributions are optional — the extension remains fully free to use.
+
+## Privacy Policy
+
+**Last updated:** 2026-07-24
+
+This privacy policy describes how the **ZPL Printer Emulator** Chrome extension (“the Extension”) handles information.
+
+Chrome Web Store privacy field URL (this section):  
+https://github.com/junhyukl/zebraZPL/blob/main/README.md#privacy-policy
+
+### Who we are
+
+The Extension is provided as software that runs in your browser.  
+Contact: [github.com/junhyukl/zebraZPL](https://github.com/junhyukl/zebraZPL)
+
+### What the Extension does
+
+- Converts ZPL label data to PDF for on-screen preview (via the Labelary API).
+- Optionally connects to a **local Native Host** on your computer to receive ZPL over TCP/HTTP (virtual printer).
+
+### Data we process
+
+**Stored on your device (Chrome `storage`)**
+
+- Last ZPL payload used for preview (so reload/retry can work)
+- Settings you choose (default label size, resolution, popup/notification preferences)
+- Connection status for the local Native Host
+
+This data stays in your browser profile. We do **not** operate a backend that collects or sells this data.
+
+**Sent over the network**
+
+- When you generate a PDF preview, ZPL content is sent to **Labelary** (`https://api.labelary.com`) solely to render a PDF.
+- See Labelary’s own terms/privacy for how they handle requests.
+
+**Local Native Host (optional companion)**
+
+- If installed, ZPL may be received on your machine (`localhost` / LAN) on ports **8765** (HTTP) and **9191** (TCP) and forwarded to the Extension via Chrome Native Messaging.
+- That traffic does not leave your machine except when you then preview via Labelary as above.
+
+### Data we do not collect
+
+- We do not require an account.
+- We do not sell personal data.
+- We do not use advertising trackers in the Extension.
+
+### Permissions (why they are needed)
+
+| Permission | Purpose |
+|------------|---------|
+| `storage` | Save settings and last ZPL for preview |
+| `nativeMessaging` | Talk to the optional local virtual-printer host |
+| `tabs` / `windows` | Open the PDF preview window or tab |
+| `alarms` | Keep / restore Native Host connection while Chrome runs |
+| `notifications` | Optional notice when a preview opens |
+| `https://api.labelary.com/*` | Convert ZPL to PDF |
+
+### Children’s privacy
+
+The Extension is not directed at children under 13.
+
+### Changes
+
+We may update this policy. The “Last updated” date will change when we do.
+
+### Contact
+
+Questions: [github.com/junhyukl/zebraZPL](https://github.com/junhyukl/zebraZPL)
+
+### Donations
+
+Optional tips via Ko-fi are handled by that processor under its own policy. This Extension does not process card numbers.

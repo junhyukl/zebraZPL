@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "ZPL Printer Emulator",
+  "version": "2.0.4",
+  "description": "Virtual ZPL printer — preview labels as PDF from socket or HTTP.",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "tabs",
+    "windows",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": ["https://api.labelary.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "ZPL Printer Emulator",
+    "default_popup": "ui/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "ui/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

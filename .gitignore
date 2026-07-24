@@ -1,0 +1,6 @@
+chrome-extension/native-host/
+chrome-extension/scripts/
+chrome-extension/store/
+chrome-extension/.README.md
+dist/
+*.exe

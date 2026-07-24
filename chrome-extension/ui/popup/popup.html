@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380">
+  <title>ZPL Printer Emulator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="brand">
+    <img class="brand-mark" src="../../icons/icon48.png" width="28" height="28" alt="">
+    <div>
+      <h1>ZPL Emulator</h1>
+      <p class="subtitle">Virtual printer · PDF preview</p>
+    </div>
+  </header>
+
+  <section class="options">
+    <label>
+      <span>Label size</span>
+      <select id="labelSize"></select>
+    </label>
+    <label>
+      <span>Resolution</span>
+      <select id="dpmm"></select>
+    </label>
+  </section>
+
+  <section class="zpl-input">
+    <label for="zpl">ZPL</label>
+    <textarea id="zpl" placeholder="^XA … ^XZ" rows="7" spellcheck="false"></textarea>
+  </section>
+
+  <section class="actions">
+    <button id="btnPreview" type="button">View PDF</button>
+    <button id="btnSample" type="button" class="secondary">Sample</button>
+  </section>
+
+  <section class="status" id="hostStatus" data-state="unknown">
+    <div class="status-row">
+      <span class="dot" aria-hidden="true"></span>
+      <p class="status-msg" id="hostStatusMsg">Checking connection…</p>
+    </div>
+    <p class="status-hint hidden" id="hostStatusHint"></p>
+    <div class="status-actions hidden" id="hostStatusActions">
+      <button type="button" id="btnInstallHost" class="secondary ghost">Install virtual printer</button>
+      <button type="button" id="btnReconnect" class="secondary ghost">Reconnect</button>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../options/options.html" target="_blank" rel="noopener">Settings</a>
+    <span class="sep">·</span>
+    <a href="https://ko-fi.com/junhyuklee" target="_blank" rel="noopener noreferrer">Donation</a>
+    <span class="sep">·</span>
+    <span>Labelary API</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

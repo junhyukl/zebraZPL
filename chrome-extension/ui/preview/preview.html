@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZPL PDF Preview</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <img src="../../icons/icon48.png" width="22" height="22" alt="">
+      <strong>ZPL Preview</strong>
+      <span id="status">Loading…</span>
+    </div>
+    <div class="toolbar-right">
+      <button type="button" id="btnRetry" class="ghost">Retry</button>
+      <button type="button" id="btnClose">Close</button>
+    </div>
+  </header>
+  <main class="viewer">
+    <iframe id="pdfFrame" title="PDF preview"></iframe>
+    <div id="error" class="error hidden">
+      <p id="errorMessage"></p>
+      <p class="error-actions">
+        <button type="button" id="btnRetryError">Retry</button>
+        <a id="linkTest" href="https://api.labelary.com/" target="_blank" rel="noopener">Test Labelary</a>
+      </p>
+    </div>
+  </main>
+  <script type="module" src="preview.js"></script>
+</body>
+</html>

@@ -28,8 +28,9 @@ PDF preview from the popup works without this. Install the companion only if you
 
 1. Download **`ZplPrinterEmulator-Setup-*.exe`** from the latest release:  
    **https://github.com/junhyukl/zebraZPL/releases/latest**  
-   (Example: [ZplPrinterEmulator-Setup-2.0.4.exe](https://github.com/junhyukl/zebraZPL/releases/download/v2.0.4/ZplPrinterEmulator-Setup-2.0.4.exe))
+   (Example: [ZplPrinterEmulator-Setup-2.0.7.exe](https://github.com/junhyukl/zebraZPL/releases/download/v2.0.7/ZplPrinterEmulator-Setup-2.0.7.exe))
 2. Run the Setup.exe (no admin required). [Node.js](https://nodejs.org/) LTS is required — Setup will warn you if it is missing.
+   Setup auto-detects your Chrome Extension ID when the extension is already installed.
 3. Reload the Chrome extension, then open the popup and confirm **Virtual printer connected**.
 
 You can also use **Install virtual printer** in the extension popup (opens the same release page).

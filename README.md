@@ -101,7 +101,7 @@ This data stays in your browser profile. We do **not** operate a backend that co
 |------------|---------|
 | `storage` | Save settings and last ZPL for preview |
 | `nativeMessaging` | Talk to the optional local virtual-printer host |
-| `tabs` / `windows` | Open the PDF preview window or tab |
+| `windows` | Open the PDF preview window or tab |
 | `alarms` | Keep / restore Native Host connection while Chrome runs |
 | `notifications` | Optional notice when a preview opens |
 | `https://api.labelary.com/*` | Convert ZPL to PDF |

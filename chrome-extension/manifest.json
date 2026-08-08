@@ -1,12 +1,11 @@
 {
   "manifest_version": 3,
   "name": "ZPL Printer Emulator",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Virtual ZPL printer — preview labels as PDF from socket or HTTP.",
   "permissions": [
     "storage",
     "nativeMessaging",
-    "tabs",
     "windows",
     "alarms",
     "notifications"

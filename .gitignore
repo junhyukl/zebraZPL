@@ -3,3 +3,4 @@ chrome-extension/scripts/
 chrome-extension/.README.md
 dist/
 *.exe
+.cursor/

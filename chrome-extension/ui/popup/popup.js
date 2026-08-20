@@ -37,7 +37,26 @@ async function loadDefaults() {
   fillSelect(els.dpmm, DPMM_OPTIONS, settings?.defaultDpmm || '8');
 }
 
-function updateHostStatus() {
+function installHintForOs(os) {
+  if (os === 'mac') {
+    return 'Download the macOS package (.tar.gz) from GitHub Releases, run Install.command, then reload this extension.';
+  }
+  if (os === 'linux') {
+    return 'Download the Linux package (.tar.gz) from GitHub Releases, run ./install.sh, then reload this extension.';
+  }
+  if (os === 'win') {
+    return 'Download Setup.exe from GitHub Releases, run it, then reload this extension.';
+  }
+  return 'Virtual printer companion is available for Windows, macOS, and Linux. See GitHub Releases.';
+}
+
+async function updateHostStatus() {
+  let os = 'win';
+  try {
+    const platform = await chrome.runtime.getPlatformInfo();
+    os = platform?.os || os;
+  } catch (_) {}
+
   chrome.storage.local.get(
     ['nativeHostStatus', 'nativeHostError', 'lastPreviewOpen'],
     (data) => {
@@ -53,8 +72,7 @@ function updateHostStatus() {
       } else {
         els.hostStatus.dataset.state = 'disconnected';
         els.hostStatusMsg.textContent = 'Virtual printer disconnected';
-        els.hostStatusHint.textContent =
-          'Download Setup.exe from GitHub Releases, run it, then reload this extension.';
+        els.hostStatusHint.textContent = installHintForOs(os);
         if (err) els.hostStatusHint.textContent += ` · ${err}`;
         els.hostStatusHint.classList.remove('hidden');
         els.hostStatusActions.classList.remove('hidden');

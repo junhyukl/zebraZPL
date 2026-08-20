@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ZPL Printer Emulator",
-  "version": "2.0.8",
-  "description": "Virtual ZPL printer — preview labels as PDF from socket or HTTP.",
+  "name": "ZPL Label Preview & Virtual Printer",
+  "version": "2.0.9",
+  "description": "Preview Zebra ZPL labels as PDF—no printer needed. Optional local virtual printer (TCP/HTTP).",
   "permissions": [
     "storage",
     "nativeMessaging",
@@ -17,7 +17,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "ZPL Printer Emulator",
+    "default_title": "ZPL Label Preview & Virtual Printer",
     "default_popup": "ui/popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

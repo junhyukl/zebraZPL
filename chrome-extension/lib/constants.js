@@ -1,5 +1,5 @@
-/** Shared constants for ZPL Printer Emulator */
-export const APP_NAME = 'ZPL Printer Emulator';
+/** Shared constants for ZPL Label Preview & Virtual Printer */
+export const APP_NAME = 'ZPL Label Preview & Virtual Printer';
 export const HOST_NAME = 'com.zpl.emulator';
 export const DONATION_URL = 'https://ko-fi.com/junhyuklee';
 /** Companion Native Host downloads (ZIP / Setup). Prefer /releases/latest. */
@@ -39,7 +39,7 @@ export const DPMM_OPTIONS = [
 export const SAMPLE_ZPL = `^XA
 ^FO50,50^ADN,36,20^FDHello World^FS
 ^FO50,120^BY2^BCN,100,Y,N,N^FD12345678^FS
-^FO50,280^ADN,24,14^FDZPL Printer Emulator^FS
+^FO50,280^ADN,24,14^FDZPL Label Preview^FS
 ^XZ`;
 
 export const Actions = Object.freeze({

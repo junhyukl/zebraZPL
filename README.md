@@ -12,7 +12,8 @@ Chrome extension that converts ZPL (Zebra Programming Language) to **PDF** so yo
 
 ## Install
 
-- **Chrome Web Store** — search for *ZPL Printer Emulator*, or install from your listing once published  
+- **Chrome Web Store** — search for *ZPL Printer Emulator* / *ZPL Label Preview*, or install from your listing once published  
+  Store listing copy: [`STORE_LISTING.md`](STORE_LISTING.md)
 - **Unpacked (developers):** `chrome://extensions` → Developer mode → **Load unpacked** → this `chrome-extension` folder
 
 ## Usage

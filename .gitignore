@@ -4,3 +4,6 @@ chrome-extension/.README.md
 dist/
 *.exe
 .cursor/
+.env
+.env.local
+.env.*.local

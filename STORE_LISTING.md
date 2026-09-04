@@ -5,6 +5,30 @@ Package version to upload: **2.0.9** (`dist/zpl-printer-emulator-2.0.9-webstore.
 Paste into [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).  
 Privacy policy URL: https://github.com/junhyukl/zebraZPL/blob/main/README.md#privacy-policy
 
+### Automated upload (optional)
+
+1. Copy `.env.example` → `.env` and fill `CLIENT_ID`, `CLIENT_SECRET`, `REFRESH_TOKEN`
+2. Get a refresh token: `npx chrome-webstore-upload-keys`
+3. Pack + upload draft:
+
+   **Windows**
+   ```powershell
+   .\chrome-extension\scripts\publish-webstore.ps1 -PackFirst
+   ```
+
+   **macOS / Linux**
+   ```bash
+   chmod +x chrome-extension/scripts/publish-webstore.sh
+   ./chrome-extension/scripts/publish-webstore.sh --pack-first
+   ```
+
+4. Upload and submit for review:
+
+   **Windows:** `.\chrome-extension\scripts\publish-webstore.ps1 -Publish`  
+   **macOS / Linux:** `./chrome-extension/scripts/publish-webstore.sh --publish`
+
+`.env` is gitignored. Never commit secrets. Same `.env` works on all platforms.
+
 ---
 
 ## Product name (≤ 45 characters)

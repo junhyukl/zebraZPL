@@ -73,7 +73,7 @@ If this extension saves you time, you can support ongoing development on [Ko-fi]
 
 ## Privacy Policy
 
-**Last updated:** 2026-07-24
+**Last updated:** 2026-12-23
 
 This privacy policy describes how the **ZPL Printer Emulator** Chrome extension (“the Extension”) handles information.
 
@@ -94,7 +94,7 @@ Contact: [github.com/junhyukl/zebraZPL](https://github.com/junhyukl/zebraZPL)
 
 **Stored on your device (Chrome `storage`)**
 
-- Last ZPL payload used for preview (so reload/retry can work)
+- Last ZPL payload used for preview, kept in session storage only (cleared when the browser session ends) unless you enable "Remember last ZPL" in Settings, in which case it is kept in local storage until you clear it from Settings
 - Settings you choose (default label size, resolution, popup/notification preferences)
 - Connection status for the local Native Host
 

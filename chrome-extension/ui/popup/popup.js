@@ -3,7 +3,7 @@ import {
   DPMM_OPTIONS,
   LABEL_SIZES,
   NATIVE_HOST_RELEASE_URL,
-  SAMPLE_ZPL
+  SAMPLES
 } from '../../lib/constants.js';
 
 const els = {
@@ -32,7 +32,7 @@ function fillSelect(select, options, selected) {
 }
 
 async function loadDefaults() {
-  const settings = await chrome.runtime.sendMessage({ action: Actions.GET_SETTINGS });
+  const settings = (await chrome.runtime.sendMessage({ action: Actions.GET_SETTINGS }).catch(() => null)) || {};
   fillSelect(els.labelSize, LABEL_SIZES, settings?.defaultLabelSize || 'auto');
   fillSelect(els.dpmm, DPMM_OPTIONS, settings?.defaultDpmm || '8');
 }
@@ -113,10 +113,49 @@ els.btnReconnect.addEventListener('click', () => {
   });
 });
 
+const popupError = document.getElementById('popupError');
+function showError(msg) {
+  popupError.textContent = msg || '';
+  popupError.classList.toggle('hidden', !msg);
+}
+function effectiveLabelSize() {
+  if (els.labelSize.value !== 'custom') return els.labelSize.value;
+  const w = parseFloat(document.getElementById('customW').value);
+  const h = parseFloat(document.getElementById('customH').value);
+  return w > 0 && h > 0 ? `${w}x${h}` : 'auto';
+}
+els.labelSize.addEventListener('change', () => {
+  document.getElementById('customSizeWrap').classList.toggle('hidden', els.labelSize.value !== 'custom');
+});
+function updateMeta() {
+  const v = els.zpl.value;
+  const labels = (v.match(/\^XA/gi) || []).length;
+  const ends = (v.match(/\^XZ/gi) || []).length;
+  const bytes = new TextEncoder().encode(v).length;
+  document.getElementById('zplMeta').textContent = v.trim()
+    ? `${labels} label(s), ${bytes} bytes${labels !== ends ? ' — warning: ^XA/^XZ mismatch' : ''}`
+    : '';
+}
+els.zpl.addEventListener('input', updateMeta);
+const fileInput = document.getElementById('fileInput');
+document.getElementById('btnOpenFile').addEventListener('click', () => fileInput.click());
+async function loadFile(file) {
+  if (!file) return;
+  els.zpl.value = await file.text();
+  updateMeta();
+}
+fileInput.addEventListener('change', () => loadFile(fileInput.files[0]));
+els.zpl.addEventListener('dragover', (e) => e.preventDefault());
+els.zpl.addEventListener('drop', (e) => {
+  e.preventDefault();
+  loadFile(e.dataTransfer.files[0]);
+});
+
 els.btnPreview.addEventListener('click', async () => {
   const zpl = els.zpl.value.trim();
+  showError('');
   if (!zpl) {
-    alert('Please enter ZPL code.');
+    showError('Please enter ZPL code.');
     return;
   }
   els.btnPreview.disabled = true;
@@ -125,20 +164,22 @@ els.btnPreview.addEventListener('click', async () => {
     const resp = await chrome.runtime.sendMessage({
       action: Actions.OPEN_PREVIEW,
       zpl,
-      labelSize: els.labelSize.value,
+      labelSize: effectiveLabelSize(),
       dpmm: els.dpmm.value
     });
-    if (resp && resp.ok === false) alert('Failed to open window: ' + (resp.error || ''));
+    if (resp && resp.ok === false) showError('Failed to open window: ' + (resp.error || ''));
   } catch (e) {
-    alert('Failed to open window: ' + (e.message || e));
+    showError('Failed to open window: ' + (e.message || e));
   } finally {
     els.btnPreview.disabled = false;
     els.btnPreview.textContent = 'View PDF';
   }
 });
 
+let sampleIdx = 0;
 els.btnSample.addEventListener('click', () => {
-  els.zpl.value = SAMPLE_ZPL;
+  els.zpl.value = SAMPLES[sampleIdx++ % SAMPLES.length];
+  updateMeta();
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {

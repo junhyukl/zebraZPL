@@ -4,6 +4,7 @@ import { getSettings, notify, setHostStatus } from './settings.js';
 import { resolveDpmm, parseLabelSizeFromZpl, validateZpl } from './zpl.js';
 
 let port = null;
+let reconnectDelayMs = 8000;
 
 export function getPort() {
   return port;
@@ -18,7 +19,7 @@ export function ensureHostConnected() {
 }
 
 export function startHostKeepalive() {
-  chrome.alarms.create(ALARM_KEEPALIVE, { periodInMinutes: 0.25 });
+  chrome.alarms.create(ALARM_KEEPALIVE, { periodInMinutes: 0.5 });
   chrome.alarms.onAlarm.addListener((alarm) => {
     if (alarm.name === ALARM_KEEPALIVE && port === null) connectHost();
   });
@@ -40,11 +41,12 @@ export function connectHost() {
   } catch (e) {
     setHostStatus('disconnected', e.message || String(e));
     console.warn('ZPL Emulator: Native host not connected.', e.message);
-    setTimeout(connectHost, 10000);
+    scheduleReconnect();
     return;
   }
 
   port.onMessage.addListener((msg) => {
+    reconnectDelayMs = 8000;
     setHostStatus('connected');
     if (msg && (msg.type === 'hello' || msg.type === 'pong')) return;
     if (msg && typeof msg.zpl === 'string' && msg.zpl.length > 0) {
@@ -59,7 +61,7 @@ export function connectHost() {
     const err = chrome.runtime.lastError ? chrome.runtime.lastError.message : null;
     setHostStatus('disconnected', err);
     if (err) console.warn('ZPL Emulator: Host disconnected.', err);
-    setTimeout(connectHost, 8000);
+    scheduleReconnect();
   });
 }
 
@@ -78,4 +80,10 @@ async function handleIncomingZpl(msg) {
     settings.defaultLabelSize;
   await openPreviewWindow(msg.zpl, finalSize, dpmm);
   try { port?.postMessage({ type: 'ack', ok: true }); } catch (_) {}
+}
+
+function scheduleReconnect() {
+  const jitter = Math.random() * 1000;
+  setTimeout(connectHost, reconnectDelayMs + jitter);
+  reconnectDelayMs = Math.min(reconnectDelayMs * 2, 5 * 60 * 1000);
 }

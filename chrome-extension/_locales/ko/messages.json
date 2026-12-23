@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "ZPL 라벨 미리보기 & 가상 프린터"
+  },
+  "appDesc": {
+    "message": "프린터 없이 Zebra ZPL 라벨을 PDF로 미리보기. 선택형 로컬 가상 프린터(TCP/HTTP) 지원."
+  }
+}

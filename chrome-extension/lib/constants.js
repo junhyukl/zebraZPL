@@ -28,7 +28,8 @@ export const LABEL_SIZES = [
   { value: '4x2', label: '4 × 2' },
   { value: '4x6', label: '4 × 6' },
   { value: '4x8', label: '4 × 8' },
-  { value: '6x4', label: '6 × 4' }
+  { value: '6x4', label: '6 × 4' },
+  { value: 'custom', label: 'Custom…' }
 ];
 
 export const DPMM_OPTIONS = [
@@ -52,3 +53,9 @@ export const Actions = Object.freeze({
   GET_SETTINGS: 'getSettings',
   SAVE_SETTINGS: 'saveSettings'
 });
+
+export const SAMPLES = [
+  SAMPLE_ZPL,
+  '^XA\n^FO40,40^ADN,30,18^FDShip to: Jane Doe^FS\n^FO40,90^ADN,24,14^FD123 Main St^FS\n^FO40,150^BY3^BCN,120,Y,N,N^FD1Z999AA10123456784^FS\n^XZ',
+  '^XA\n^FO60,60^BQN,2,8^FDQA,https://example.com^FS\n^FO60,320^ADN,28,16^FDQR sample^FS\n^XZ'
+];

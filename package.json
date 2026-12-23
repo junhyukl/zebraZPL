@@ -1,0 +1,9 @@
+{
+  "name": "zebra-zpl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "for f in chrome-extension/background.js chrome-extension/lib/*.js chrome-extension/ui/*/*.js; do node --check $f || exit 1; done"
+  }
+}

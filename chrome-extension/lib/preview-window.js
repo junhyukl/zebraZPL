@@ -32,12 +32,18 @@ async function openPreviewWindowNow(zpl, labelSize, dpmm) {
     dpmm: resolveDpmm(dpmm || settings.defaultDpmm)
   };
 
-  await chrome.storage.local.set({
-    zplPayload: zpl,
-    labelSize: payload.labelSize,
-    dpmm: payload.dpmm,
-    lastOpenId: openId
-  });
+  if (settings.rememberLastZpl) {
+    await chrome.storage.local.set({
+      zplPayload: zpl,
+      labelSize: payload.labelSize,
+      dpmm: payload.dpmm,
+      lastOpenId: openId
+    });
+  } else {
+    // Labels often contain names/addresses: keep payload in session storage
+    // only, and clear any previously remembered copy.
+    await chrome.storage.local.remove(['zplPayload', 'labelSize', 'dpmm', 'lastOpenId']);
+  }
   try {
     const { pendingPreviews = {} } = await chrome.storage.session.get(['pendingPreviews']);
     pendingPreviews[openId] = payload;

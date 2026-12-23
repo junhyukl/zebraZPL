@@ -6,6 +6,7 @@ const els = {
   defaultDpmm: document.getElementById('defaultDpmm'),
   openAsPopup: document.getElementById('openAsPopup'),
   notifyOnOpen: document.getElementById('notifyOnOpen'),
+  rememberLastZpl: document.getElementById('rememberLastZpl'),
   saved: document.getElementById('saved'),
   extId: document.getElementById('extId')
 };
@@ -23,11 +24,12 @@ function fillSelect(select, options, selected) {
 
 els.extId.textContent = chrome.runtime.id;
 
-const settings = await chrome.runtime.sendMessage({ action: Actions.GET_SETTINGS });
+const settings = (await chrome.runtime.sendMessage({ action: Actions.GET_SETTINGS }).catch(() => null)) || {};
 fillSelect(els.defaultLabelSize, LABEL_SIZES, settings.defaultLabelSize);
 fillSelect(els.defaultDpmm, DPMM_OPTIONS, settings.defaultDpmm);
 els.openAsPopup.checked = settings.openAsPopup !== false;
 els.notifyOnOpen.checked = settings.notifyOnOpen !== false;
+els.rememberLastZpl.checked = settings.rememberLastZpl === true;
 
 els.form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -37,9 +39,18 @@ els.form.addEventListener('submit', async (e) => {
       defaultLabelSize: els.defaultLabelSize.value,
       defaultDpmm: els.defaultDpmm.value,
       openAsPopup: els.openAsPopup.checked,
-      notifyOnOpen: els.notifyOnOpen.checked
+      notifyOnOpen: els.notifyOnOpen.checked,
+      rememberLastZpl: els.rememberLastZpl.checked
     }
   });
   els.saved.classList.remove('hidden');
   setTimeout(() => els.saved.classList.add('hidden'), 1500);
+});
+
+document.getElementById('btnClearZpl').addEventListener('click', async () => {
+  await chrome.storage.local.remove(['zplPayload', 'labelSize', 'dpmm', 'lastOpenId']);
+  try { await chrome.storage.session.remove(['pendingPreview', 'pendingPreviews']); } catch (_) {}
+  const el = document.getElementById('cleared');
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 1500);
 });

@@ -27,6 +27,8 @@ function sendMessageAsync(message) {
 }
 
 let currentPayload = null;
+let pdfUrl = null;
+let rotation = 0;
 
 async function loadAndRender(payload) {
   if (payload?.zpl) currentPayload = payload;
@@ -62,9 +64,13 @@ async function loadAndRender(payload) {
       dpmm: dpmmVal
     });
     if (!resp?.ok) throw new Error(resp?.error || 'Failed to fetch');
-    pdfFrame.src = 'data:application/pdf;base64,' + resp.pdfBase64;
+    const bytes = Uint8Array.from(atob(resp.pdfBase64), (c) => c.charCodeAt(0));
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    pdfFrame.src = pdfUrl;
     pdfFrame.style.display = 'block';
-    statusEl.textContent = `${labelSize} · ${dpmmVal}dpmm`;
+    const warn = resp.warnings?.length ? ` — ${resp.warnings.join(' ')}` : '';
+    statusEl.textContent = `${labelSize} · ${dpmmVal}dpmm · ${resp.pages} page(s)${warn}`;
   } catch (err) {
     errorEl.classList.remove('hidden');
     const msg = err?.message || 'PDF conversion failed';
@@ -116,3 +122,19 @@ document.getElementById('btnRetry').addEventListener('click', retry);
 document.getElementById('btnRetryError').addEventListener('click', retry);
 
 bootPreview();
+
+document.getElementById('btnDownload').addEventListener('click', () => {
+  if (!pdfUrl) return;
+  const a = document.createElement('a');
+  a.href = pdfUrl;
+  a.download = 'zpl-labels.pdf';
+  a.click();
+});
+document.getElementById('btnPrint').addEventListener('click', () => {
+  pdfFrame.contentWindow?.focus();
+  pdfFrame.contentWindow?.print();
+});
+document.getElementById('btnRotate').addEventListener('click', () => {
+  rotation = (rotation + 90) % 360;
+  pdfFrame.style.transform = `rotate(${rotation}deg)`;
+});

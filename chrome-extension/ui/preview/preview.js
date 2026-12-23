@@ -26,7 +26,10 @@ function sendMessageAsync(message) {
   });
 }
 
+let currentPayload = null;
+
 async function loadAndRender(payload) {
+  if (payload?.zpl) currentPayload = payload;
   let zplPayload = payload?.zpl;
   let labelSize = payload?.labelSize || '4x6';
   let dpmmVal = payload?.dpmm || '8';
@@ -82,19 +85,30 @@ async function bootPreview() {
       await loadAndRender(response);
       return;
     }
-    const stored = await chrome.storage.local.get(['zplPayload']);
-    if (stored.zplPayload) {
-      await loadAndRender();
-      return;
+    if (!openId) {
+      const stored = await chrome.storage.local.get(['zplPayload']);
+      if (stored.zplPayload) {
+        await loadAndRender();
+        return;
+      }
     }
     await new Promise((r) => setTimeout(r, 80));
+  }
+  if (openId) {
+    // This window's payload is gone (expired/evicted). Never substitute a
+    // different job's ZPL.
+    errorEl.classList.remove('hidden');
+    errorMessage.textContent = 'This preview has expired. Send the label again to reopen it.';
+    pdfFrame.style.display = 'none';
+    statusEl.textContent = 'Expired';
+    return;
   }
   await loadAndRender();
 }
 
 function retry() {
   errorEl.classList.add('hidden');
-  loadAndRender();
+  loadAndRender(currentPayload);
 }
 
 document.getElementById('btnClose').addEventListener('click', () => window.close());

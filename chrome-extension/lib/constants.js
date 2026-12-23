@@ -6,7 +6,8 @@ export const DONATION_URL = 'https://ko-fi.com/junhyuklee';
 export const NATIVE_HOST_RELEASE_URL =
   'https://github.com/junhyukl/zebraZPL/releases/latest';
 
-export const DEFAULT_LABEL = '4x6';
+export const DEFAULT_LABEL = 'auto';
+export const FALLBACK_LABEL = '4x6';
 export const DEFAULT_DPMM = '8';
 
 export const LABELARY_BASE = 'https://api.labelary.com/v1';
@@ -20,6 +21,7 @@ export const MAX_LABELS_PER_PREVIEW = 500;
 export const ALARM_KEEPALIVE = 'zpl-keepalive';
 
 export const LABEL_SIZES = [
+  { value: 'auto', label: 'Auto (from ZPL)' },
   { value: '2x1', label: '2 × 1' },
   { value: '2x2', label: '2 × 2' },
   { value: '3x2', label: '3 × 2' },

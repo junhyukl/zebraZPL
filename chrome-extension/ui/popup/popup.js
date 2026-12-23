@@ -33,7 +33,7 @@ function fillSelect(select, options, selected) {
 
 async function loadDefaults() {
   const settings = await chrome.runtime.sendMessage({ action: Actions.GET_SETTINGS });
-  fillSelect(els.labelSize, LABEL_SIZES, settings?.defaultLabelSize || '4x6');
+  fillSelect(els.labelSize, LABEL_SIZES, settings?.defaultLabelSize || 'auto');
   fillSelect(els.dpmm, DPMM_OPTIONS, settings?.defaultDpmm || '8');
 }
 
@@ -66,7 +66,10 @@ async function updateHostStatus() {
       els.hostStatusActions.classList.add('hidden');
       els.hostStatusHint.textContent = '';
 
-      if (status === 'connected') {
+      if (status === 'connecting') {
+        els.hostStatus.dataset.state = 'connecting';
+        els.hostStatusMsg.textContent = 'Virtual printer connecting…';
+      } else if (status === 'connected') {
         els.hostStatus.dataset.state = 'connected';
         els.hostStatusMsg.textContent = 'Virtual printer connected · :8765 / :9191';
       } else {

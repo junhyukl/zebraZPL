@@ -1,4 +1,4 @@
-import { DEFAULT_DPMM, DEFAULT_LABEL } from './constants.js';
+import { DEFAULT_DPMM, FALLBACK_LABEL, MAX_LABELS_PER_PREVIEW, MAX_ZPL_BYTES } from './constants.js';
 
 const SIZE_RE = /^\d+(\.\d+)?x\d+(\.\d+)?$/i;
 const COMMON_INCHES = [1, 1.25, 1.5, 2, 2.25, 2.5, 3, 3.5, 4, 4.5, 5, 6, 8];
@@ -30,10 +30,25 @@ export function resolveLabelSize(zpl, labelSize, dpmm) {
   if (labelSize && SIZE_RE.test(String(labelSize).trim())) {
     return String(labelSize).trim();
   }
-  return parseLabelSizeFromZpl(zpl, dpmm) || DEFAULT_LABEL;
+  return parseLabelSizeFromZpl(zpl, dpmm) || FALLBACK_LABEL;
 }
 
 export function resolveDpmm(dpmm) {
   const v = String(dpmm || DEFAULT_DPMM);
   return ['6', '8', '12', '24'].includes(v) ? v : DEFAULT_DPMM;
+}
+
+export function countLabels(zpl) {
+  const matches = String(zpl || '').match(/\^XA/gi);
+  return matches ? matches.length : 0;
+}
+
+/** Validate a ZPL payload at ingress. Returns an error string or null. */
+export function validateZpl(zpl) {
+  if (!zpl || typeof zpl !== 'string' || !zpl.trim()) return 'Empty ZPL';
+  const bytes = new TextEncoder().encode(zpl).length;
+  if (bytes > MAX_ZPL_BYTES) return `ZPL is too large (${bytes} bytes, max ${MAX_ZPL_BYTES}).`;
+  const labels = countLabels(zpl);
+  if (labels > MAX_LABELS_PER_PREVIEW) return `Too many labels (${labels}, max ${MAX_LABELS_PER_PREVIEW}).`;
+  return null;
 }

@@ -1,8 +1,11 @@
 import { PREVIEW_PATH } from './constants.js';
 import { getSettings, notify } from './settings.js';
-import { resolveDpmm, resolveLabelSize } from './zpl.js';
+import { resolveDpmm, resolveLabelSize, validateZpl } from './zpl.js';
 
-let openingPreview = false;
+// Serialize preview opens so concurrent jobs (e.g. virtual-printer bursts)
+// queue up instead of being dropped or overwriting each other's payload.
+let openChain = Promise.resolve();
+const MAX_PENDING_PAYLOADS = 20;
 
 function newOpenId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
@@ -11,7 +14,15 @@ function newOpenId() {
 /**
  * Persist ZPL and open preview (popup or tab per settings).
  */
-export async function openPreviewWindow(zpl, labelSize, dpmm) {
+export function openPreviewWindow(zpl, labelSize, dpmm) {
+  const run = openChain.then(() => openPreviewWindowNow(zpl, labelSize, dpmm));
+  openChain = run.catch(() => {});
+  return run;
+}
+
+async function openPreviewWindowNow(zpl, labelSize, dpmm) {
+  const invalid = validateZpl(zpl);
+  if (invalid) throw new Error(invalid);
   const settings = await getSettings();
   const openId = newOpenId();
   const payload = {
@@ -28,7 +39,13 @@ export async function openPreviewWindow(zpl, labelSize, dpmm) {
     lastOpenId: openId
   });
   try {
-    await chrome.storage.session.set({ pendingPreview: payload });
+    const { pendingPreviews = {} } = await chrome.storage.session.get(['pendingPreviews']);
+    pendingPreviews[openId] = payload;
+    const ids = Object.keys(pendingPreviews);
+    for (const id of ids.slice(0, Math.max(0, ids.length - MAX_PENDING_PAYLOADS))) {
+      delete pendingPreviews[id];
+    }
+    await chrome.storage.session.set({ pendingPreview: payload, pendingPreviews });
   } catch (e) {
     console.warn('ZPL Emulator: storage.session failed', e);
   }
@@ -38,8 +55,6 @@ export async function openPreviewWindow(zpl, labelSize, dpmm) {
 }
 
 async function createPreviewWindow(openId, asPopup) {
-  if (openingPreview) return;
-  openingPreview = true;
   const url =
     chrome.runtime.getURL(PREVIEW_PATH) +
     (openId ? `?id=${encodeURIComponent(openId)}` : '');
@@ -112,24 +127,29 @@ async function createPreviewWindow(openId, asPopup) {
     });
     await notify('Failed to open preview: ' + (err?.message || err), { force: true });
     throw err;
-  } finally {
-    openingPreview = false;
   }
 }
 
 export async function getPendingZpl(openId = null) {
   try {
-    const session = await chrome.storage.session.get(['pendingPreview']);
-    const pending = session.pendingPreview;
-    if (pending?.zpl && (!openId || pending.openId === openId)) {
-      return {
-        zpl: pending.zpl,
-        labelSize: pending.labelSize,
-        dpmm: pending.dpmm
-      };
+    const session = await chrome.storage.session.get(['pendingPreview', 'pendingPreviews']);
+    if (openId) {
+      // Strict: a window must only ever show its own payload. No fallback to
+      // the latest ZPL, which may belong to a different job.
+      const pending = session.pendingPreviews?.[openId];
+      return pending?.zpl
+        ? { zpl: pending.zpl, labelSize: pending.labelSize, dpmm: pending.dpmm }
+        : null;
     }
-  } catch (_) {}
+    const pending = session.pendingPreview;
+    if (pending?.zpl) {
+      return { zpl: pending.zpl, labelSize: pending.labelSize, dpmm: pending.dpmm };
+    }
+  } catch (_) {
+    if (openId) return null;
+  }
 
+  if (openId) return null;
   const stored = await chrome.storage.local.get(['zplPayload', 'labelSize', 'dpmm']);
   if (stored.zplPayload) {
     return {

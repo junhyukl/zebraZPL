@@ -33,12 +33,19 @@
         <input type="checkbox" id="notifyOnOpen" checked>
         <span>Show notification when opening</span>
       </label>
+      <label class="check">
+        <input type="checkbox" id="rememberLastZpl">
+        <span>Remember last ZPL on this device (may contain names/addresses)</span>
+      </label>
       <div class="actions">
         <button type="submit">Save</button>
         <p id="saved" class="saved hidden">Saved</p>
       </div>
     </form>
 
+    <section class="meta">
+      <p><button type="button" id="btnClearZpl">Clear saved ZPL</button> <span id="cleared" class="saved hidden">Cleared</span></p>
+    </section>
     <section class="meta">
       <p>Extension ID: <code id="extId"></code></p>
       <p>Installers auto-detect this ID. Manual register: <code>install-windows.ps1</code>, <code>./install-macos.sh</code>, or <code>./install-linux.sh</code>.</p>

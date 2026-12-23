@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "ZPL Label Preview & Virtual Printer"
+  },
+  "appDesc": {
+    "message": "Preview Zebra ZPL labels as PDF—no printer needed. Optional local virtual printer (TCP/HTTP)."
+  }
+}

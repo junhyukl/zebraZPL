@@ -24,16 +24,25 @@
       <span>Resolution</span>
       <select id="dpmm"></select>
     </label>
+    <label id="customSizeWrap" class="hidden">
+      <span>Custom (in)</span>
+      <span><input id="customW" type="number" step="0.25" min="0.5" value="4" style="width:52px"> ×
+      <input id="customH" type="number" step="0.25" min="0.5" value="6" style="width:52px"></span>
+    </label>
   </section>
 
   <section class="zpl-input">
     <label for="zpl">ZPL</label>
-    <textarea id="zpl" placeholder="^XA … ^XZ" rows="7" spellcheck="false"></textarea>
+    <textarea id="zpl" placeholder="^XA … ^XZ (or drop a .zpl/.txt file)" rows="7" spellcheck="false"></textarea>
+    <p id="zplMeta" class="status-hint" aria-live="polite"></p>
+    <p id="popupError" class="status-hint hidden" role="alert" style="color:#f87171"></p>
   </section>
 
   <section class="actions">
     <button id="btnPreview" type="button">View PDF</button>
     <button id="btnSample" type="button" class="secondary">Sample</button>
+    <button id="btnOpenFile" type="button" class="secondary">Open file</button>
+    <input id="fileInput" type="file" accept=".zpl,.txt,text/plain" class="hidden">
   </section>
 
   <section class="status" id="hostStatus" data-state="unknown">

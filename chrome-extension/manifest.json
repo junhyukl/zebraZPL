@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ZPL Label Preview & Virtual Printer",
-  "version": "2.0.9",
-  "description": "Preview Zebra ZPL labels as PDF—no printer needed. Optional local virtual printer (TCP/HTTP).",
+  "name": "__MSG_appName__",
+  "version": "2.1.0",
+  "description": "__MSG_appDesc__",
   "permissions": [
     "storage",
     "nativeMessaging",
@@ -10,7 +10,9 @@
     "alarms",
     "notifications"
   ],
-  "host_permissions": ["https://api.labelary.com/*"],
+  "host_permissions": [
+    "https://api.labelary.com/*"
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -31,5 +33,17 @@
   "background": {
     "service_worker": "background.js",
     "type": "module"
+  },
+  "default_locale": "en",
+  "minimum_chrome_version": "102",
+  "homepage_url": "https://github.com/junhyukl/zebraZPL",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Z",
+        "mac": "Command+Shift+Z"
+      },
+      "description": "Open ZPL Label Preview"
+    }
   }
 }

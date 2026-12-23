@@ -11,9 +11,12 @@
     <div class="toolbar-left">
       <img src="../../icons/icon48.png" width="22" height="22" alt="">
       <strong>ZPL Preview</strong>
-      <span id="status">Loading…</span>
+      <span id="status" aria-live="polite">Loading…</span>
     </div>
     <div class="toolbar-right">
+      <button type="button" id="btnDownload" class="ghost">Download PDF</button>
+      <button type="button" id="btnPrint" class="ghost">Print</button>
+      <button type="button" id="btnRotate" class="ghost">Rotate</button>
       <button type="button" id="btnRetry" class="ghost">Retry</button>
       <button type="button" id="btnClose">Close</button>
     </div>

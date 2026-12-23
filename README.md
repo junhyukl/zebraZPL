@@ -1,4 +1,4 @@
-# ZPL Printer Emulator (Chrome Extension)
+# ZPL Label Preview & Virtual Printer (Chrome Extension)
 
 Chrome extension that converts ZPL (Zebra Programming Language) to **PDF** so you can preview labels without a physical printer.
 
@@ -12,7 +12,7 @@ Chrome extension that converts ZPL (Zebra Programming Language) to **PDF** so yo
 
 ## Install
 
-- **Chrome Web Store** — search for *ZPL Printer Emulator* / *ZPL Label Preview*, or install from your listing once published  
+- **Chrome Web Store** — search for *ZPL Label Preview & Virtual Printer*
   Store listing copy: [`STORE_LISTING.md`](STORE_LISTING.md)
 - **Unpacked (developers):** `chrome://extensions` → Developer mode → **Load unpacked** → this `chrome-extension` folder
 
@@ -51,6 +51,12 @@ PDF preview from the popup works without this. Install the companion only if you
 You can also use **Install virtual printer** in the extension popup (opens the same release page).
 
 **Note:** The virtual printer companion is distributed as installers only. Its source code is not published.
+
+## Security notes
+
+- The virtual printer companion should listen on `127.0.0.1` only by default (TCP 9191 / HTTP 8765). Exposing it to your LAN without a token lets anyone on the network push labels to your screen.
+- Last ZPL is kept in session storage only unless you enable "Remember last ZPL" in Settings. Clear it anytime from Settings.
+- Native Messaging protocol: [`docs/native-host-protocol.md`](docs/native-host-protocol.md). Verify installer checksums from the release page before running them.
 
 ## Settings
 
